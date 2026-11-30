@@ -9,9 +9,9 @@ The pages are templates. The examples are synthetic. This is not an enterprise r
 Two facts, and only these, are from the work:
 
 - Six D.R. Horton salespeople adopted an Excel macro that formatted the weekly DFW-West inventory hot sheet. That sheet was a raw export from DHI Sales. It was not a Microsoft Dynamics report.
-- Division management chose Nick to train and mentor eight new sales hires through daily field shadowing on buyer discovery, follow-up, and CRM discipline.
+- Division management chose me to train and mentor eight new sales hires through daily field shadowing on buyer discovery, follow-up, and CRM discipline.
 
-Everything else in this repo is a pattern those two facts suggest, written so a field team can try it. The numbers on the scorecard sample are invented.
+The first fact is written up in more detail in [the hot-sheet macro case](hot-sheet-macro-case.md). Everything else in this repo is a pattern those two facts suggest, written so a field team can try it. The numbers on the scorecard sample are invented.
 
 ## What's in the kit
 
@@ -23,6 +23,7 @@ Everything else in this repo is a pattern those two facts suggest, written so a 
 | [Office hours](office-hours.md) | A 30-minute standing format for drafts that already passed the color check. |
 | [Champion starter](champion-starter.md) | What one credible peer does in the first two weeks. |
 | [Adoption scorecard](adoption-scorecard.md) | Weekly active users, use cases per person, minutes saved, quality checks. |
+| [Hot-sheet macro case](hot-sheet-macro-case.md) | The one real peer-adoption case behind the kit, kept to what happened. |
 
 ## How to use it
 
