@@ -19,7 +19,3 @@ Bring the [data-handling sheet](data-handling-sheet.md), one [role prompt](role-
 - One prompt they will use once before the next office hours
 - One draft that a teammate has already read
 - No new login, no new dashboard, and no assignment to "roll this out"
-
-## What this outline is not
-
-This is the agenda. It is not a record of a workshop series, a pilot count, or a company program.

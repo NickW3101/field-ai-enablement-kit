@@ -18,12 +18,3 @@ One row. If you do not know a number, leave it blank. Do not estimate a company.
 | Sample week (synthetic) | 4 | 1.5 | 12 minutes on the realtor text | 4 of 4 drafts read by a second person; 0 red items pasted |
 
 The sample row is invented for Sample Creek. Do not present it as a result.
-
-## The real proof, kept separate
-
-Do not drop these into the weekly grid as if they were an enterprise dashboard:
-
-- Weekly active users, once, on a different tool: 6 D.R. Horton salespeople adopted the DHI Sales hot-sheet macro.
-- People mentored, once: 8 new sales hires, through daily field shadowing.
-
-Those two lines are the record. The grid above is how a team would measure the next attempt. No rollout total is claimed because none was run.

@@ -22,5 +22,3 @@ People bring a draft that has already passed the [data-handling sheet](data-hand
 ## What gets recorded
 
 The scorecard line only. Not a transcript of a customer's file.
-
-This format is a template. It is not a claim that a standing office-hours program was run.

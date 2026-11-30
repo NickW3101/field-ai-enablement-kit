@@ -4,13 +4,13 @@ One page. Three colors. Decide before the text goes into any AI tool.
 
 If you are unsure, it is red.
 
-## Green — fine to paste
+## Green: fine to paste
 
 - Published floor plans, public price sheets, and community amenities already on the builder's website
 - Your own process notes that name no customer
 - The synthetic examples in this kit (Sample Creek, Alex Example, loan number 000000)
 
-## Yellow — take the identifiers out first
+## Yellow: take the identifiers out first
 
 - A workflow description that names a community or a product, but not a person
 - Aggregated counts: how many appointments, not who attended
@@ -18,7 +18,7 @@ If you are unsure, it is red.
 
 Yellow text can go into a tool only after that strip. Read the output before anyone outside the team sees it.
 
-## Red — do not paste into an external AI tool
+## Red: do not paste into an external AI tool
 
 - Buyer, borrower, or agent names, phone numbers, and email addresses
 - Loan numbers, Social Security numbers, account numbers, and dates of birth
