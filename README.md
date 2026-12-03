@@ -24,6 +24,7 @@ The first fact is written up in more detail in [the hot-sheet macro case](hot-sh
 | [Champion starter](champion-starter.md) | What one credible peer does in the first two weeks. |
 | [Adoption scorecard](adoption-scorecard.md) | Weekly active users, use cases per person, minutes saved, quality checks. |
 | [Hot-sheet macro case](hot-sheet-macro-case.md) | The one real peer-adoption case behind the kit, kept to what happened. |
+| [Power Platform hot sheet](power-platform/) | A clean-room Power Automate and Office Scripts rebuild of that case, on synthetic data. |
 
 ## How to use it
 
