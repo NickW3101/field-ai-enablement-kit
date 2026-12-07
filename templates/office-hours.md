@@ -1,6 +1,6 @@
 # Office hours
 
-Thirty minutes, same time each week, in the place the team already is. The host is a peer, not a help desk.
+Thirty minutes, same time each week, in the place the team already is. A peer hosts.
 
 People bring a draft that has already passed the [data-handling sheet](data-handling-sheet.md). Red files stay home.
 
@@ -14,11 +14,7 @@ People bring a draft that has already passed the [data-handling sheet](data-hand
 
 ## Rules of the room
 
-- One draft at a time. A pile of "can you look at these" is a queue, not office hours.
+- One draft at a time.
 - No tool installation, no license questions, and no security exceptions. Those go to the team that owns the tools.
 - If the draft has a name, a loan number, or a home address tied to a customer, stop and switch to a synthetic example.
 - End at 30 minutes even if the draft is unfinished. The next step is written down, not implied.
-
-## What gets recorded
-
-The scorecard line only. Not a transcript of a customer's file.

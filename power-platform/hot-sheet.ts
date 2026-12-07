@@ -1,13 +1,10 @@
 /**
- * Inventory hot sheet: an Office Script (Excel on the web).
+ * Inventory hot sheet, step 1 of 2: an Office Script (Excel on the web).
  *
- * Clean-room rebuild for this kit. It is NOT the original D.R. Horton macro
- * (that was Excel VBA and is not published), and it holds no employer code,
- * fields or data. The sample export it reads is synthetic.
- *
- * Reads the raw inventory export on the "Export" tab and writes a phone-width
- * "Hot Sheet" tab: available homes only, red fields removed, soonest-ready first.
- * Returns a summary that the Power Automate flow posts with the link.
+ * Runs on the raw inventory export, which stays in a restricted folder.
+ * Reads the "Export" tab, keeps available homes, and returns only the eight
+ * approved columns as JSON. It does not change the export file.
+ * Step 2 (publish-hot-sheet.ts) writes those rows into a separate workbook.
  */
 
 // Columns the hot sheet shows, in order, and the export header each comes from.
@@ -22,7 +19,7 @@ const SHOW: [string, string][] = [
   ["Incentive", "Incentive"],
 ];
 
-// Red fields per the data-handling sheet: never copied to a sheet that goes to a phone.
+// Red fields per the data-handling sheet. They are never in the returned rows.
 const RED = ["Internal Notes", "Lockbox Code"];
 // Only these statuses belong on a hot sheet.
 const AVAILABLE = ["Complete", "Under Construction", "Started"];
@@ -73,31 +70,18 @@ function buildHotSheet(values: Cell[][]): HotSheet {
   return { header: SHOW.map((s) => s[0]), rows, dropped, skipped: body.length - keep.length };
 }
 
-function main(workbook: ExcelScript.Workbook): { homes: number; skipped: number; dropped: string } {
+function main(workbook: ExcelScript.Workbook): {
+  header: string; rows: string; homes: number; skipped: number; dropped: string;
+} {
   const src = workbook.getWorksheet("Export");
   if (!src) throw new Error('No "Export" tab. Paste the raw inventory export there first.');
   const sheet = buildHotSheet(src.getUsedRange().getValues() as Cell[][]);
 
-  const old = workbook.getWorksheet("Hot Sheet");
-  if (old) old.delete();
-  const out = workbook.addWorksheet("Hot Sheet");
-
-  const all: Cell[][] = [sheet.header, ...sheet.rows];
-  const grid = out.getRange("A1").getResizedRange(all.length - 1, sheet.header.length - 1);
-  grid.setValues(all);
-
-  // Phone-friendly: frozen header, wrapped text, narrow columns, readable prices.
-  out.getFreezePanes().freezeRows(1);
-  grid.getFormat().setWrapText(true);
-  grid.getFormat().setVerticalAlignment(ExcelScript.VerticalAlignment.top);
-  out.getRange("A1:H1").getFormat().getFont().setBold(true);
-  [90, 120, 60, 45, 50, 75, 70, 110].forEach((w, i) =>
-    out.getCell(0, i).getEntireColumn().getFormat().setColumnWidth(w));
-  if (sheet.rows.length > 0) {
-    out.getRange(`G2:G${sheet.rows.length + 1}`).setNumberFormatLocal("$#,##0");
-    out.getRange(`E2:E${sheet.rows.length + 1}`).setNumberFormatLocal("#,##0");
-  }
-  out.activate();
-
-  return { homes: sheet.rows.length, skipped: sheet.skipped, dropped: sheet.dropped.join(", ") };
+  return {
+    header: JSON.stringify(sheet.header),
+    rows: JSON.stringify(sheet.rows),
+    homes: sheet.rows.length,
+    skipped: sheet.skipped,
+    dropped: sheet.dropped.join(", "),
+  };
 }

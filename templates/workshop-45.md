@@ -1,6 +1,6 @@
 # 45-minute workshop
 
-One sitting. A model home, a branch conference room, or the end of a sales meeting. Not a webinar.
+Run it in person: a model home, a branch conference room, or the end of a sales meeting.
 
 Bring the [data-handling sheet](data-handling-sheet.md), one [role prompt](role-prompts.md), and a synthetic example. If the real file is red, do not put it on the screen. Use Sample Creek.
 
@@ -18,4 +18,3 @@ Bring the [data-handling sheet](data-handling-sheet.md), one [role prompt](role-
 
 - One prompt they will use once before the next office hours
 - One draft that a teammate has already read
-- No new login, no new dashboard, and no assignment to "roll this out"

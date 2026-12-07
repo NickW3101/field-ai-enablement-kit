@@ -1,6 +1,6 @@
 # Champion starter kit
 
-A champion here is a peer who already sells, originates, builds, or handles warranty, and whom the team already asks for help. The champion is not an IT admin and does not run a rollout.
+A champion is a peer who already sells, originates, builds, or handles warranty, and whom the team already asks for help.
 
 ## Week 1: learn one card and one prompt
 
@@ -15,10 +15,3 @@ A champion here is a peer who already sells, originates, builds, or handles warr
 - If the task is red, do not paste it. Show the color sheet and switch to the synthetic example.
 - The coworker sends nothing until the check-before-you-send step is done.
 - Write the attempt on the [scorecard](adoption-scorecard.md): one user, one use case, minutes saved, quality check yes or no.
-
-## What the champion does not do
-
-- Does not administer Copilot, a tenant, or a license.
-- Does not write policy, approve exceptions, or "govern" other people's tools.
-- Does not collect a team of champions or report a network.
-- Does not claim the habit stuck after one showing. The scorecard is how you find out the next week.

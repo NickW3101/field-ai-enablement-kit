@@ -33,5 +33,3 @@ Red stays in the system of record. Describe the task in green or yellow words, o
 1. Would this embarrass a customer if it showed up in a chat log?
 2. Does it contain a number that identifies a loan, an account, or a person?
 3. If yes to either, it is red. Stop.
-
-This card is for field teams. It is not an IT policy, a security program, or a claim that a company issued it.

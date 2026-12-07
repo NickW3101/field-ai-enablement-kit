@@ -1,6 +1,6 @@
 # Role prompt library
 
-Four short prompts. Each one ends with the same kind of check: a person reads the draft before it is sent. The people and numbers below are synthetic.
+Four short prompts. Each one ends with the same kind of check: a person reads the draft before it is sent.
 
 ## Sales
 
@@ -26,7 +26,7 @@ Four short prompts. Each one ends with the same kind of check: a person reads th
 
 **Check before you send:**
 
-- The real loan number, Social Security number, and income figures are not in the draft. The sample number 000000 is a placeholder, not a file.
+- The real loan number, Social Security number, and income figures are not in the draft.
 - Every date and status is in the notes you pasted. Anything else comes out.
 - A second person on the team can point at the source note for each sentence.
 

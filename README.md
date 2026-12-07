@@ -1,34 +1,76 @@
-# Field AI Enablement Kit
+# The weekly inventory hot sheet
 
-A field kit for homebuilding and mortgage teams: what data can go into an AI tool, a short prompt for each role, a 45-minute workshop, an office-hours format, a champion starter, and a one-page adoption scorecard.
+When I sold homes for D.R. Horton in DFW-West, our weekly inventory sheet came out of DHI Sales as a raw Excel export. I wrote a macro so I could read it on my phone even when I had no cell signal. I showed it to other salespeople. Six adopted it.
 
-The pages are templates. The examples are synthetic. This is not an enterprise rollout, a Copilot admin program, or a champion network that was already run.
+That experience gave me an idea. Could AI help a salesperson answer "What changed since last week?" before calling a Realtor back? Ordinary code finds the exact changes between two weekly exports. AI puts only those verified changes into plain English, and a field reviewer checks the summary before it goes out.
 
-## The small real proof
+All homes, communities, and figures in this repo are synthetic.
 
-Two facts, and only these, are from the work:
+## Worked example
 
-- Six D.R. Horton salespeople adopted an Excel macro that formatted the weekly DFW-West inventory hot sheet. That sheet was a raw export from DHI Sales. It was not a Microsoft Dynamics report.
-- Division management chose me to train and mentor eight new sales hires through daily field shadowing on buyer discovery, follow-up, and CRM discipline.
+Two weekly exports: [Nov 30](weekly-changes/export-2026-11-30.csv) and [Dec 7](weekly-changes/export-2026-12-07.csv). Each has 8 to 9 homes, including the Internal Notes and Lockbox Code columns a real export carries.
 
-The first fact is written up in more detail in [the hot-sheet macro case](hot-sheet-macro-case.md). Everything else in this repo is a pattern those two facts suggest, written so a field team can try it. The numbers on the scorecard sample are invented.
+### 1. Code finds the exact changes
 
-## What's in the kit
+```
+cd weekly-changes
+python3 whats_changed.py export-2026-11-30.csv export-2026-12-07.csv
+```
 
-| Page | Use |
-| :--- | :--- |
-| [Data-handling sheet](data-handling-sheet.md) | Red, yellow, and green before anyone pastes text into a tool. |
-| [Role prompts](role-prompts.md) | Sales, mortgage, construction, and warranty. Each prompt ends with a check before you send. |
-| [45-minute workshop](workshop-45.md) | One sitting in the model home or the branch, not a webinar. |
-| [Office hours](office-hours.md) | A 30-minute standing format for drafts that already passed the color check. |
-| [Champion starter](champion-starter.md) | What one credible peer does in the first two weeks. |
-| [Adoption scorecard](adoption-scorecard.md) | Weekly active users, use cases per person, minutes saved, quality checks. |
-| [Hot-sheet macro case](hot-sheet-macro-case.md) | The one real peer-adoption case behind the kit, kept to what happened. |
-| [Power Platform hot sheet](power-platform/) | A clean-room Power Automate and Office Scripts rebuild of that case, on synthetic data. |
+[`whats_changed.py`](weekly-changes/whats_changed.py) matches homes on community and lot. It compares four fields: status, estimated completion, price, and incentive. It reads no other columns, so notes and lockbox codes never reach the AI. Its output is [`changes.md`](weekly-changes/changes.md):
 
-## How to use it
+```
+## Meadow Bend
+- 215 Larkspur Ln (Lot 3, Birch): Incentive: "$5k toward closing costs" → none
+- 223 Larkspur Ln (Lot 5, Aspen): Sold (was Complete, $379,990)
+- 239 Larkspur Ln (Lot 9, Birch): New listing: Started, est. completion 2027-04-15, $334,990, incentive none
+- 251 Larkspur Ln (Lot 12, Cedar): Incentive: none → "$7,500 toward closing costs"
 
-1. Print the data-handling sheet and leave it where the team already stands.
-2. Pick one role prompt. Run the workshop once, on a synthetic example if the real file is red.
-3. Hold office hours the following week. Write the result on the scorecard.
-4. A champion is a peer who already does the job. The starter kit is how that person begins. It is not a headcount plan.
+## Sample Creek
+- 1402 Quail Run Trl (Lot 14, Aspen): Price: $384,990 → $374,990 (-$10,000)
+- 1418 Quail Run Trl (Lot 22, Birch): Status: Under Construction → Complete
+```
+
+Three homes did not change and are left out.
+
+### 2. AI writes it in plain English
+
+The AI gets `changes.md` and one narrow [prompt](weekly-changes/prompt.md): one line per home, keep every address, price, and date exactly, add nothing. Its [draft](weekly-changes/draft.md), next to the source rows:
+
+| Home | Nov 30 export | Dec 7 export | AI draft |
+| :--- | :--- | :--- | :--- |
+| 1402 Quail Run Trl | Complete · $384,990 | Complete · $374,990 | Price dropped $10,000, now $374,990. |
+| 1418 Quail Run Trl | Under Construction | Complete | Now complete. |
+| 223 Larkspur Ln | Complete · $379,990 | Sold | Sold. |
+| 239 Larkspur Ln | (not listed) | Started · 2027-04-15 · $334,990 | New listing, a Birch plan that has started, est. completion 2027-04-15, $334,990. |
+| 251 Larkspur Ln | No incentive | $7,500 toward closing costs | Now has $7,500 toward closing costs. |
+| 215 Larkspur Ln | $5k toward closing costs | No incentive | The $5k toward closing costs has ended. |
+
+### 3. Code checks the draft, then a person does
+
+[`check_draft.py`](weekly-changes/check_draft.py) confirms that every price, amount, and date in the draft matches that same home in `changes.md`, and that no changed home was skipped.
+
+```
+$ python3 check_draft.py draft.md
+PASS: 6 homes and 6 prices, amounts, and dates match changes.md
+```
+
+Change one price and drop one home, and it stops the draft:
+
+```
+$ sed 's/374,990/364,990/; /223 Larkspur/d' draft.md > bad.md
+$ python3 check_draft.py bad.md
+FAIL
+  line 4: $364,990 does not match 1402 Quail Run Trl
+  missing: 223 Larkspur Ln changed but is not in the draft
+```
+
+The check catches wrong numbers and missing homes. A field reviewer still reads the wording against the table above before the note goes out.
+
+## The hot sheet itself
+
+[`power-platform/`](power-platform/) rebuilds the phone-ready sheet with Power Automate and Office Scripts. The raw export stays in a restricted folder, and salespeople get a separate workbook with only the eight approved columns. The flow checks that published file before it posts the link.
+
+## Training materials
+
+[Data-handling sheet, role prompts, a 45-minute workshop, office hours, a champion starter, and an adoption scorecard](templates/).
