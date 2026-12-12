@@ -53,8 +53,20 @@ function buildHotSheet(values: Cell[][]): HotSheet {
   const body = values.slice(1).filter((r) => r.some((v) => String(v).trim() !== ""));
   const keep = body.filter((r) => AVAILABLE.indexOf(String(r[c.status]).trim()) >= 0);
 
+  // Excel hands dates back as serial numbers (days since 1899-12-30) as often
+  // as text; normalize both to ISO so sorting is chronological and the sheet
+  // shows a date, never a raw serial like 46407.
+  const toISODate = (v: Cell): string => {
+    if (typeof v === "number" && v > 20000 && v < 80000) {
+      return new Date(Date.UTC(1899, 11, 30) + v * 86400000).toISOString().slice(0, 10);
+    }
+    const s = String(v).trim();
+    const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    return m ? `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}` : s;
+  };
+
   const readyKey = (r: Cell[]): string =>
-    String(r[c.status]).trim() === "Complete" ? "0000-00-00" : String(r[c.done]);
+    String(r[c.status]).trim() === "Complete" ? "0000-00-00" : toISODate(r[c.done]);
 
   keep.sort((a, b) =>
     String(a[c.community]).localeCompare(String(b[c.community])) ||
@@ -65,7 +77,7 @@ function buildHotSheet(values: Cell[][]): HotSheet {
     r[c.community], r[c.address], r[c.plan],
     `${r[c.beds]}/${r[c.baths]}`,
     Number(r[c.sqft]),
-    String(r[c.status]).trim() === "Complete" ? "Now" : String(r[c.done]),
+    String(r[c.status]).trim() === "Complete" ? "Now" : toISODate(r[c.done]),
     Number(r[c.price]),
     r[c.incentive] === "" ? "-" : r[c.incentive],
   ]);
