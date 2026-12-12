@@ -14,7 +14,7 @@ A clean-room Power Automate and Office Scripts version of the [hot-sheet macro c
 ## What the script does
 
 1. It keeps only homes that are Complete, Under Construction, or Started. Sold homes are left out.
-2. It drops the red columns, **Internal Notes** and **Lockbox Code**, per the [data-handling sheet](../data-handling-sheet.md): lockbox codes and notes about a buyer never go to a phone.
+2. It leaves the red columns, **Internal Notes** and **Lockbox Code**, out of the Hot Sheet tab, per the [data-handling sheet](../data-handling-sheet.md). The script does not scrub the workbook: the raw **Export** tab, red columns included, is still in the same file. Delete the Export tab (or copy the Hot Sheet tab into a fresh workbook) before the file goes anywhere the raw export should not.
 3. It sorts each community soonest-ready first ("Now" for Complete), then by price.
 4. It writes eight narrow columns: Community, Address, Plan, Bd/Ba, SqFt, Ready, Price, and Incentive. The header is frozen, text wraps, and prices are formatted.
 5. It returns `{ homes, skipped, dropped }` to the flow.
@@ -44,4 +44,4 @@ It follows the rules on the [profile](https://github.com/NickW3101):
 
 ## How it was checked
 
-The script type-checks under strict TypeScript. Its transform was run against the sample export, and none of the red values appear in the output. It has not been run in a Microsoft 365 tenant from this repo, so the first real run should be on a copy of the export.
+The script type-checks under strict TypeScript. Its transform was run against the sample export, and none of the red values appear in the Hot Sheet tab it writes (they remain on the raw Export tab, as noted above). It has not been run in a Microsoft 365 tenant from this repo, so the first real run should be on a copy of the export.

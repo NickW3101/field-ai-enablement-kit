@@ -10,7 +10,7 @@ People bring a draft that has already passed the [data-handling sheet](data-hand
 | :--- | :--- |
 | 0–10 | One person shows a draft and the source note it came from. If there is no source note, the draft waits. |
 | 10–25 | The room edits. Cut any sentence the source does not support. Count the minutes the draft saved against doing it from a blank page. |
-| 25–30 | Write three numbers on the [scorecard](adoption-scorecard.md): people in the room who used a prompt this week, use cases they actually tried, and whether the quality check passed. |
+| 25–30 | Write four numbers on the [scorecard](adoption-scorecard.md): people in the room who used a prompt this week, use cases they actually tried, minutes saved versus starting from a blank page, and whether the quality check passed. |
 
 ## Rules of the room
 
